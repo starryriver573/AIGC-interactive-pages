@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIGC 交互式页面</title>
+    <style>
+        @font-face { font-family: 'SimHei'; src: local('SimHei'); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'SimHei', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        h1 { color: white; font-size: 32px; margin-bottom: 12px; text-align: center; }
+        .subtitle { color: rgba(255,255,255,0.6); font-size: 15px; margin-bottom: 48px; text-align: center; }
+        .cards { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
+        .card {
+            background: white; border-radius: 16px; padding: 40px 36px;
+            width: 360px; text-decoration: none; color: #1a1a2e;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.35); }
+        .card-icon { font-size: 48px; margin-bottom: 20px; }
+        .card h2 { font-size: 22px; margin-bottom: 10px; color: #1a1a2e; }
+        .card p { font-size: 14px; color: #666; line-height: 1.6; }
+        .card .arrow { margin-top: 18px; color: #1890ff; font-size: 14px; font-weight: 600; }
+        .footer { margin-top: 48px; color: rgba(255,255,255,0.4); font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>AIGC 交互式页面</h1>
+    <div class="subtitle">人工智能生成内容 · 互动体验</div>
+    <div class="cards">
+        <a href="liuyan/" class="card">
+            <div class="card-icon">🕯️</div>
+            <h2>烈士陵园 · 留言墙</h2>
+            <p>在线留言纪念墙，向英雄致敬，表达追思与敬意</p>
+            <div class="arrow">进入页面 →</div>
+        </a>
+        <a href="xianhua/" class="card">
+            <div class="card-icon">💐</div>
+            <h2>红色全景 · 献花互动</h2>
+            <p>以真实菊花按钮向革命先烈献花，传承红色精神</p>
+            <div class="arrow">进入页面 →</div>
+        </a>
+    </div>
+    <div class="footer">Powered by AIGC · Deployed via Cloudflare Pages</div>
+</body>
+</html>
