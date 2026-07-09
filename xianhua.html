@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>红色全景 · 献花互动（真实菊花按钮）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: #2b1a0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        .panorama-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .panorama-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://ts1.tc.mm.bing.net/th/id/R-C.5e13ea5b5bf543b49957dbc0e6162341?rik=YwswB4QbZnW3xQ&riu=http%3a%2f%2fk.sinaimg.cn%2fn%2fsinakd20111%2f779%2fw2048h2731%2f20230402%2f4246-18a56fc816245b3816f20234b2279b6c.jpg%2fw700d1q75cms.jpg%3fby%3dcms_fixed_width&ehk=K7COcnbSxjmsR2lk4aVjczE05AIM5fHGHh55mJNeR5A%3d&risl=&pid=ImgRaw&r=0'); /* 请替换为您的全景图 */
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000;
+            filter: brightness(0.92);
+        }
+
+        /* 献花按钮 - 使用真实菊花图片 */
+        .flower-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 100px;
+            height: 100px;
+            background: transparent;  /* 透明背景，只显示图片 */
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.12s ease;
+            overflow: hidden;         /* 确保图片圆形裁剪 */
+            border: 2px solid rgba(255, 220, 100, 0.8);
+        }
+        .flower-btn:active {
+            transform: scale(0.94);
+        }
+        /* 菊花图片样式 */
+        .flower-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;        /* 保持比例填充圆形区域 */
+            display: block;
+        }
+        /* 可选：在图片下方显示“献花”文字（若需要可取消注释） */
+        .flower-btn small {
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffecb3;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+            pointer-events: none;
+            display: none;  /* 默认隐藏，需要显示设为 block */
+        }
+
+        .flower-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .toast-msg {
+            position: absolute;
+            bottom: 160px;
+            right: 50px;
+            background: rgba(20, 12, 5, 0.85);
+            backdrop-filter: blur(8px);
+            color: #ffdd99;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 500;
+            white-space: nowrap;
+            z-index: 25;
+            pointer-events: none;
+            animation: toastFadeOut 2.2s forwards;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 4px solid #ffaa55;
+        }
+        @keyframes toastFadeOut {
+            0% { opacity: 1; transform: translateY(0); }
+            60% { opacity: 1; transform: translateY(-12px); }
+            100% { opacity: 0; transform: translateY(-24px); visibility: hidden; }
+        }
+
+        .guide-text {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(255,240,200,0.8);
+            font-size: 16px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.5), transparent);
+            padding: 8px;
+            letter-spacing: 2px;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        @media (min-width: 1600px) {
+            .flower-btn { width: 120px; height: 120px; bottom: 60px; right: 60px; }
+            .toast-msg { bottom: 200px; right: 80px; font-size: 22px; }
+            .guide-text { font-size: 20px; bottom: 35px; }
+        }
+    </style>
+</head>
+<body>
+<div class="panorama-container">
+    <div class="panorama-bg" style="background-image: url('https://ts2.tc.mm.bing.net/th/id/OIP-C.XhPqW1v1Q7SZV9vA5hYjQQHaJ3?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+
+    <!-- 献花按钮：使用真实菊花图片，请替换 src 为您的生成图片地址 -->
+    <div id="flowerBtn" class="flower-btn">
+        <img class="flower-img" src="https://pic2.zhimg.com/v2-fad52ea006dfee912840a48d3e98a3d5_r.jpg" alt="菊花">
+        <!-- 如果需要显示“献花”文字，把下面 small 的 display 改为 block -->
+        <small>献花</small>
+    </div>
+
+    <canvas id="petalCanvas" class="flower-canvas"></canvas>
+    <div class="guide-text">❤️ 点击菊花，寄托敬意 ❤️</div>
+</div>
+
+<script>
+    (function(){
+        const canvas = document.getElementById('petalCanvas');
+        let ctx = canvas.getContext('2d');
+        let width = 0, height = 0;
+        let particles = [];
+        const PARTICLES_PER_CLICK = 22;
+        const GRAVITY = 0.28;
+        
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        
+        function createParticle(x, y) {
+            const hue = 45 + Math.random() * 30;
+            const sat = 70 + Math.random() * 25;
+            const lit = 55 + Math.random() * 30;
+            const color = `hsl(${hue}, ${sat}%, ${lit}%)`;
+            return {
+                x: x, y: y,
+                size: 8 + Math.random() * 18,
+                vx: (Math.random() - 0.5) * 4.0,
+                vy: Math.random() * -7 - 3.0,
+                alpha: 0.85 + Math.random() * 0.3,
+                rotation: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.15,
+                color: color,
+                life: 1.0
+            };
+        }
+        
+        function generatePetals(clickX, clickY) {
+            for (let i = 0; i < PARTICLES_PER_CLICK; i++) {
+                const offX = (Math.random() - 0.5) * 60;
+                const offY = (Math.random() - 0.5) * 50;
+                let px = clickX + offX;
+                let py = clickY + offY;
+                px = Math.min(Math.max(px, 5), width - 5);
+                py = Math.min(Math.max(py, 5), height - 5);
+                particles.push(createParticle(px, py));
+            }
+        }
+        
+        function updateParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.vx *= 0.985;
+                p.vy += GRAVITY;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.spin;
+                p.life -= 0.01;
+                p.alpha *= 0.99;
+                if (p.y > height + 80 || p.x < -80 || p.x > width + 80 || p.life <= 0.02) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+        
+        function drawParticles() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            for (const p of particles) {
+                ctx.save();
+                ctx.globalAlpha = p.alpha * p.life;
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.size * 0.55, p.size * 0.35, 0, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(0, 0, p.size * 0.2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(200, 120, 20, 0.95)';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        
+        function animate() {
+            updateParticles();
+            drawParticles();
+            requestAnimationFrame(animate);
+        }
+        
+        function showMessage(msg) {
+            const container = document.querySelector('.panorama-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.innerText = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if(toast && toast.parentNode) toast.remove();
+            }, 2000);
+        }
+        
+        function doFlower(e) {
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+                e.preventDefault();
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            let canvasX = (clientX - rect.left) * scaleX;
+            let canvasY = (clientY - rect.top) * scaleY;
+            canvasX = Math.min(Math.max(canvasX, 2), width - 2);
+            canvasY = Math.min(Math.max(canvasY, 2), height - 2);
+            generatePetals(canvasX, canvasY);
+            showMessage("🌼 致敬英烈，菊花已献 🌼");
+        }
+        
+        function bindButton() {
+            const btn = document.getElementById('flowerBtn');
+            if (!btn) return;
+            btn.addEventListener('click', doFlower);
+            btn.addEventListener('touchstart', doFlower, { passive: false });
+        }
+        
+        function init() {
+            resizeCanvas();
+            bindButton();
+            window.addEventListener('resize', () => { resizeCanvas(); });
+            animate();
+        }
+        
+        init();
+    })();
+</script>
+</body>
+</html>
